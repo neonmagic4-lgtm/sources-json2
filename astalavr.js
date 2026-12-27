@@ -311,18 +311,17 @@
 
     key: 'astalavr',
     name: 'AstalaVR',
-    version: '0.0.1',
+    version: '0.0.2',
     minAppVersion: '0.13.6',
     type: 'video',
     category: 'adult',
     color: '#E11D48',
     icon: 'https://astalavr.com/favicon.ico',
-    description: 'VR 成人视频站，支持热门、趋势、最新、分类浏览、搜索与多清晰度 MP4 播放',
+    description: 'VR 成人视频站，支持热门、趋势、最新、分类浏览、搜索与网页播放',
     homepage: BASE,
     domains: ['astalavr.com'],
     language: 'en',
     network: { mode: 'auto', vpnHint: true },
-    media: { mode: 'native', scope: 'session', origin: BASE },
     imageNetwork: { mode: 'browser', origin: BASE, domains: ['cdn2.astalavr.com', 'astalavr.com'] },
     imageHeaders: { Referer: BASE + '/' },
     linkPatterns: ['(?:www\\.)?astalavr\\.com/(?:ja/)?videos/([A-Za-z0-9_-]{3,32})(?:/|[?#]|$)'],
@@ -528,17 +527,6 @@
         singleChapterId: '_',
         related,
       };
-    },
-
-    async videos(id) {
-      const videoId = validId(id);
-      const pageUrl = `${BASE}/videos/${videoId}`;
-      const html = await this.getRaw(pageUrl);
-      const doc = Park.html.parse(html);
-      const preferredQuality = Number(this.config.quality) || 1440;
-      const streams = extractStreams(doc, html, pageUrl, preferredQuality);
-      if (!streams.length) throw Park.error('UNSUPPORTED', '播放线路暂不可用');
-      return streams;
     },
 
     async webVideo(id) {
